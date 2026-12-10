@@ -1,28 +1,48 @@
+
 function importLocalData(file) {
+    if (!file) {
+        alert("Geen bestand geselecteerd.");
+        return;
+    }
+
     const reader = new FileReader();
-    
+
     reader.onload = function(event) {
         try {
             const data = JSON.parse(event.target.result);
-            
-            // Clear old localStorage data
-            localStorage.clear();
-            
-            // Import new data
-            for (const key in data) {
-                if (data.hasOwnProperty(key)) {
-                    localStorage.setItem(key, data[key]);
-                }
+
+            if (
+                typeof data !== "object" ||
+                data === null ||
+                Array.isArray(data)
+            ) {
+                throw new Error("Ongeldig JSON-bestand.");
             }
-            
-            alert('Data successfully imported!');
+
+            // Import new data without clearing everything
+            for (const [key, value] of Object.entries(data)) {
+                localStorage.setItem(key, 
+                    typeof value === "string"
+                        ? value
+                        : JSON.stringify(value)
+                );
+            }
+
+            alert("Data successfully imported!");
+
         } catch (error) {
-            alert('Error importing file: ' + error.message);
+            alert("Error importing file: " + error.message);
         }
     };
-    
-    reader.readAsText(file);
+
+    reader.onerror = function() {
+        alert("Het bestand kon niet worden gelezen.");
+    };
+
+    reader.readAsText(file, "UTF-8");
 }
 
-// Usage: attach to file input element
-// document.getElementById('fileInput').addEventListener('change', (e) => importLocalData(e.target.files[0]));
+// File input
+document.getElementById("fileInput").addEventListener("change", (e) => {
+    importLocalData(e.target.files[0]);
+});
