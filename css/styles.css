@@ -1,10 +1,11 @@
 :root {
     /* Light theme (default) */
-    --primary: #ffffff;
-    --primary-title: #000000
+    --primary: #ebebeb;
+    --primary-title: #000000;
     --primary-dark: #1E429F;
     --primary-light: #0056d6;
-    --background: #FFFFFF;
+    --shadow: #00000025;
+    --background: #e7e7e7;
     --foreground: #1A202C;
     --card-bg: #F7FAFC;
     --border: #E2E8F0;
@@ -18,9 +19,10 @@
 /* Dark theme colors */
 .dark-theme {
     --primary: #ffffff;
-    --primary-title: #ffffff
+    --primary-title: #ffffff;
     --primary-dark: #2C4FD3;
     --primary-light: #172554;
+    --shadow: #ffffff09;
     --background: #1A202C;
     --foreground: #F7FAFC;
     --card-bg: #2D3748;
@@ -37,6 +39,7 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 #weekrooster-title {
     color: var(--primary-title);
     text-align: center;
@@ -47,6 +50,7 @@
     margin-bottom: 20px;
 
 }
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     background-color: var(--background);
@@ -64,13 +68,14 @@ body {
 /* Header styles */
 header {
     background-color: var(--header);
-    color: white;
+    color: var(--primary);
     padding: 10px 20px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     position: relative;
+    box-shadow: 4px 4px 10px var(--shadow);
 }
 
 .header-right {
@@ -137,7 +142,7 @@ header {
 .mobile-nav a {
     display: block;
     padding: 15px 20px;
-    color: white;
+    color: var(--primary);
     text-decoration: none;
     transition: background-color 0.2s;
 }
@@ -161,9 +166,12 @@ header {
     display: flex;
     align-items: center;
     gap: 5px;
+    box-shadow: 4px 4px 10px var(--shadow);
 }
 
-.schedule-add-btn, .schedule-export-btn, .schedule-switch-btn {
+.schedule-add-btn,
+.schedule-export-btn,
+.schedule-switch-btn {
     background: none;
     border: none;
     color: var(--foreground);
@@ -207,20 +215,24 @@ header {
 .navdiv {
     align-items: center;
     display: flex;
-    justify-content: center; /* Centraal in de navdiv */
+    justify-content: center;
+    /* Centraal in de navdiv */
 }
 
 .headerul {
-  display: flex;
-  gap: 1.5rem; /* optioneel: ruimte tussen de links */
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  justify-content: center; /* Centraal in de ul */
-  align-items: center;
+    display: flex;
+    gap: 1.5rem;
+    /* optioneel: ruimte tussen de links */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    justify-content: center;
+    /* Centraal in de ul */
+    align-items: center;
 }
+
 .headerlink {
-    color: white;
+    color: var(--primary);
     text-decoration: none;
     font-weight: 500;
     font-size: 14px;
@@ -259,7 +271,7 @@ header {
 #theme-toggle-btn {
     background: none;
     border: none;
-    color: white;
+    color: var(--primary);
     cursor: pointer;
     padding: 5px;
 }
@@ -309,14 +321,15 @@ main {
 }
 
 .btn {
-    background-color: blue;
-    color: white;
+    background-color: var(--primary-light);
+    color: var(--primary);
     border: none;
     padding: 0.5rem 1rem;
     border-radius: 0.25rem;
     cursor: pointer;
     font-size: 0.875rem;
     transition: background-color 0.2s;
+    box-shadow: 4px 4px 10px var(--shadow);
 }
 
 /* Notes styles */
@@ -419,7 +432,7 @@ main {
     overflow-x: hidden;
     background-color: var(--card-bg);
     border-radius: 0.5rem;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    box-shadow: 4px 4px 10px var(--shadow);
     position: relative;
 }
 
@@ -443,7 +456,8 @@ table {
     border-collapse: collapse;
 }
 
-th, td {
+th,
+td {
     padding: 0.75rem;
     text-align: center;
     border-right: 1px solid var(--border);
@@ -473,6 +487,7 @@ th {
     line-height: 1.5em;
     display: flex;
     flex-direction: column;
+    box-shadow: 4px 4px 10px var(--shadow);
 }
 
 .schedule-block.break {
@@ -594,7 +609,7 @@ th {
 
 .color-option.clear-color:hover {
     background: var(--error);
-    color: white;
+    color: var(--primary);
     transform: scale(1.05);
 }
 
@@ -619,8 +634,13 @@ th {
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
 }
 
 /* Error message */
@@ -652,7 +672,7 @@ th {
     height: 3rem;
     border-radius: 50%;
     background-color: var(--primary);
-    color: white;
+    color: var(--primary);
     border: none;
     cursor: pointer;
     display: flex;
@@ -787,7 +807,7 @@ th {
     border: none;
     border-radius: 8px;
     background-color: blue;
-    color: white;
+    color: var(--primary);
     font-size: 16px;
     font-weight: 500;
     cursor: pointer;
@@ -858,7 +878,7 @@ th {
     line-height: 1.6;
 }
 
-.readme-content ul, 
+.readme-content ul,
 .readme-content ol {
     margin: 1rem 0;
     padding-left: 2rem;
@@ -879,69 +899,69 @@ th {
 
 /* Todo styles */
 .todo-container {
-  max-width: 600px;
-  margin: 2rem auto;
-  padding: 1rem;
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 1rem;
 }
 
 #todo-form {
-  display: flex;
-  gap: 1rem;
-  margin-bottom: 1rem;
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
 }
 
 #todo-input {
-  flex: 1;
-  padding: 0.5rem;
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  background: var(--background);
-  color: var(--foreground);
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    background: var(--background);
+    color: var(--foreground);
 }
 
 #todo-form button {
-  padding: 0.5rem 1rem;
-  background: blue;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+    padding: 0.5rem 1rem;
+    background: blue;
+    color: var(--primary);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
 }
 
 #todo-list {
-  list-style: none;
-  padding: 0;
+    list-style: none;
+    padding: 0;
 }
 
 #todo-list li {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  padding: 0.5rem;
-  border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border);
 }
 
 #todo-list input[type="checkbox"] {
-  cursor: pointer;
+    cursor: pointer;
 }
 
 #todo-list .completed {
-  text-decoration: line-through;
-  opacity: 0.7;
+    text-decoration: line-through;
+    opacity: 0.7;
 }
 
 #todo-list .delete-btn {
-  margin-left: auto;
-  background: none;
-  border: none;
-  color: var(--error);
-  cursor: pointer;
-  font-size: 1.2rem;
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: var(--error);
+    cursor: pointer;
+    font-size: 1.2rem;
 }
 
 h2 {
     align-items: center;
-    
+
 }
 
 /* Mobile schedule styles */
@@ -959,7 +979,7 @@ h2 {
 
 .day-navigation button {
     background: var(--primary-light);
-    color: white;
+    color: var(--primary);
     border: none;
     padding: 0.5rem 1rem;
     border-radius: 4px;
@@ -1022,37 +1042,38 @@ h2 {
 
 /* Media queries for responsive design */
 @media (max-width: 768px) {
+
     /* Hide hamburger menu and show mobile nav */
     .hamburger-menu {
         display: flex;
     }
-    
+
     .nav {
         display: none;
     }
-    
+
     /* Hide desktop schedule, show mobile schedule */
     .schedule-container {
         display: none;
     }
-    
+
     #schedule-table-container {
         display: none;
     }
-    
+
     .mobile-schedule-container {
         display: block;
     }
-    
+
     .day-navigation {
         display: flex;
     }
-    
+
     /* Hide week navigation on mobile */
     .week-navigation {
         display: none;
     }
-    
+
     /* Show schedule switcher on mobile */
     #schedule-switcher {
         display: flex;
@@ -1062,19 +1083,19 @@ h2 {
         flex-wrap: wrap;
         align-items: center;
     }
-    
+
     .schedule-container {
         display: flex;
         align-items: center;
         gap: 5px;
     }
-    
+
     .schedule-switch-btn {
         padding: 8px 12px;
         font-size: 0.9rem;
         white-space: nowrap;
     }
-    
+
     .schedule-add-btn {
         padding: 8px 12px;
         font-size: 0.9rem;
@@ -1085,7 +1106,8 @@ h2 {
         width: 80px;
     }
 
-    th, td {
+    th,
+    td {
         padding: 0.5rem 0.25rem;
         font-size: 0.75rem;
     }
@@ -1094,22 +1116,22 @@ h2 {
         padding: 0.25rem;
         font-size: 0.7rem;
     }
-    
+
     /* Mobile specific adjustments */
     .calendar-settings {
         bottom: 1rem;
         right: 1rem;
     }
-    
+
     .btn-circle {
         width: 2.5rem;
         height: 2.5rem;
     }
-    
+
     main {
         padding-top: 2rem;
     }
-    
+
     .container {
         padding: 0 0.5rem;
     }
@@ -1137,7 +1159,7 @@ h2 {
 .resource-link {
     display: block;
     background-color: var(--header);
-    color: white;
+    color: var(--primary);
     text-decoration: none;
     padding: 1rem;
     border-radius: 8px;
@@ -1183,7 +1205,7 @@ h2 {
     right: 10px;
     transform: translateY(-50%);
     background: rgba(255, 0, 0, 0.7);
-    color: white;
+    color: var(--primary);
     border: none;
     border-radius: 50%;
     width: 25px;
@@ -1228,7 +1250,7 @@ h2 {
 /* Footer Styles */
 footer {
     background-color: var(--header);
-    color: white;
+    color: var(--primary);
     text-align: center;
     padding: 1rem;
     margin-top: 2rem;
